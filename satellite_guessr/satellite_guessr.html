@@ -91,6 +91,7 @@
         // selecting a point on the 
         let selected_location = new LatLng(0.0, 0.0);
         function onMapClick(e) {
+            alert("You clicked the map at " + e.latlng);
             selected_location = e.latlon
             let marker= new Marker(selected_location).addTo(guess_map);
         }
