@@ -81,7 +81,7 @@
         const view_map = new LeafletMap('view-map',{zoomSnap: 0.1, zoomDelta: 0.1, wheelDebounceTime: 60}).setView([51.505, -0.09], 13);
 
         new TileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-                minZoom: 7,
+                minZoom: 8,
                 attribution: 'Tiles &copy; Esri',
             }).addTo(view_map);
 
