@@ -131,7 +131,6 @@
 
             active_round = 1;
         }
-        init_game();
 
         // load a round by choosing a location from the list 
         function load_location(){
@@ -214,6 +213,9 @@
             selection_marker.setLatLng(e.latlng).addTo(guess_map);
         }
         guess_map.on('click', on_map_click);
+
+
+        init_game();
 
 	</script>
 </body>
