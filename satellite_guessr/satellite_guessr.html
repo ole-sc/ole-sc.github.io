@@ -17,7 +17,7 @@
         #game-container { display: flex; flex: 1; }
 
         .game_map { height: 100%; width: 100%; border: 2px solid #ccc; z-index: 1;}
-        .guess_map { height: 30%; width: 25%; position: absolute; bottom: 2%; right: 2%;  z-index: 10; 
+        .guess_map { height: 30%; width: 25%; position: absolute; bottom: 1.5%; right: 1%;  z-index: 10; 
             border: 5px solid #ccc; background: white; padding: 15px; border-radius: 8px;
         }
 
@@ -51,8 +51,15 @@
 	<script type="module">
 		import {LeafletMap, TileLayer} from 'leaflet';
 
+        const locations = [
+            { name: "Eiffel Tower", lat: 48.8584, lng: 2.2945 },
+            { name: "Statue of Liberty", lat: 40.6892, lng: -74.0445 },
+            { name: "Great Pyramid of Giza", lat: 29.9792, lng: 31.1342 },
+            { name: "Your Childhood Home", lat: 0.0000, lng: 0.0000 }, // Replace with real coords!
+        ];
+
         // main map
-        const view_map = new LeafletMap('view-map').setView([51.505, -0.09], 13);
+        const view_map = new LeafletMap('view-map',{zoomSnap: 0.1, zoomDelta: 0.1}).setView([51.505, -0.09], 13);
 
         new TileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
                 minZoom: 7,
@@ -66,6 +73,20 @@
                 minZoom: 1,
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
             }).addTo(guess_map);
+
+        function load_round(){
+
+
+        }
+
+        function submit_guess(){
+
+
+        }
+
+        function calculate_points() {
+
+        }
 
 	</script>
 </body>
