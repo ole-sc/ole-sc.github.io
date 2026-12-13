@@ -75,7 +75,8 @@
         let selected_location = new LatLng(0.0, 0.0);
         let selection_marker = null;
 
-        const initial_zoom = 19
+        const initial_zoom = 19;
+        let min_zoom_reached = initial_zoom;
 
         // main map
         const view_map = new LeafletMap('view-map',{zoomSnap: 0.1, zoomDelta: 0.1, wheelDebounceTime: 60}).setView([51.505, -0.09], 13);
@@ -149,7 +150,7 @@
         // selecting a point on the guess map
         function onMapClick(e) {
             selected_location = e.latlng;
-            if (!selection_marker) selection_marker = new LatLng(0.0, 0.0)
+            if (!selection_marker) selection_marker = new LatLng(0.0, 0.0);
             selection_marker.setLatLng(e.latlng).addTo(guess_map);
         }
         guess_map.on('click', onMapClick);
