@@ -53,7 +53,7 @@
         <div id="score-div" class="game_map">
             <h1 id="result-text">  Round 1 </h1>
             <p id="score-text"> Score: 50000 (Distance: 0m)</p>
-            <div id="result-map" class="result_map">
+            <div id="result-map" class="result_map"></div>
             <button onclick="next_round()" style="padding: 10px 20px; cursor: pointer;">Next Round</button>
         </div>
     </div>
@@ -155,7 +155,7 @@
         }
 
         function submit_guess(){
-            alert("submitted guess at " + selected_location.latlng + "\n distance: " + calculate_distance(selected_location, active_location))
+            // alert("submitted guess at " + selected_location.latlng + "\n distance: " + calculate_distance(selected_location, active_location))
             // compute distance between selection and correct location 
             let dist = calculate_distance(selected_location, active_location);
             let score = calculate_points(dist, min_zoom_reached);
@@ -175,8 +175,6 @@
 
             // close results panel
             document.getElementById('score-board').style.display = 'none';
-
-
         }
         window.next_round = next_round;
 
