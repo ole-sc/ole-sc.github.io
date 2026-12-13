@@ -103,7 +103,7 @@
             const new_loc = locations[get_random_int(locations.length)];
             view_map.setView([new_loc.lat, new_loc.lng], initial_zoom);
 
-            selection_marker.remove(guess_map);
+            if (!selection_marker) selection_marker.remove(guess_map);
 
             min_zoom_reached = initial_zoom;
             return new_loc
