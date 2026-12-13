@@ -65,6 +65,9 @@
 	<script type="module">
 		import {LeafletMap, TileLayer, Marker, LatLng} from 'leaflet';
 
+        // -------------------------- VARIABLES --------------------------------
+        // TODO: put everything in a function so no global variables (is this a problem in js?)
+
         // list of locations TODO: load from CSV file
         const locations = [
             { name: "Eiffel Tower", lat: 48.8584, lng: 2.2945 },
@@ -84,6 +87,8 @@
         const initial_zoom = 19;
         let min_zoom_reached = initial_zoom;
 
+        // -------------------------- MAPS --------------------------------
+
         // main map
         const view_map = new LeafletMap('view-map',{zoomSnap: 0.1, zoomDelta: 0.1, wheelDebounceTime: 60}).setView([51.505, -0.09], 13);
 
@@ -101,24 +106,12 @@
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
             }).addTo(guess_map);
 
+
+        // -------------------------- ROUNDS --------------------------------
         
-        function get_random_int(max) {
-            return Math.floor(Math.random() * max);
-        }
-
-        // load a round by choosing a location from the list 
-        function load_round(){
-            const new_loc = locations[get_random_int(locations.length)];
-            view_map.setView([new_loc.lat, new_loc.lng], initial_zoom);
-
-            if (selection_marker) selection_marker.remove(guess_map);
-
-            min_zoom_reached = initial_zoom;
-            return new_loc
-        }
-
+        
         function init_game(){
-            active_location = load_round();
+            active_location = load_location();
 
             // Track zoom levels on the view map
             view_map.on('zoomend', () => {
@@ -129,6 +122,36 @@
             active_round = 1;
         }
         init_game();
+
+        // load a round by choosing a location from the list 
+        function load_location(){
+            const new_loc = locations[get_random_int(locations.length)];
+            view_map.setView([new_loc.lat, new_loc.lng], initial_zoom);
+
+            if (selection_marker) selection_marker.remove(guess_map);
+
+            min_zoom_reached = initial_zoom;
+            return new_loc
+        }
+
+        
+        function next_round(){
+
+            // load new location
+            active_location = load_location();
+            active_round += 1;
+
+            // close results panel
+            document.getElementById('score-div').style.display = 'none';
+        }
+        window.next_round = next_round;
+
+        // -------------------------- SCORING AND OTHER FUNCTIONS --------------------------------
+
+
+        function get_random_int(max) {
+            return Math.floor(Math.random() * max);
+        }
 
         function calculate_distance(guess_loc, correct_loc) {
             // TODO: check correctness
@@ -154,6 +177,8 @@
             return score
         }
 
+        // -------------------------- GUESSES --------------------------------
+
         function submit_guess(){
             // alert("submitted guess at " + selected_location.latlng + "\n distance: " + calculate_distance(selected_location, active_location))
             // compute distance between selection and correct location 
@@ -164,20 +189,12 @@
 
             // show results panel
             document.getElementById('score-div').style.display = 'block';
+            document.getElementById('result-text').innerText =  "Round " +active_round;
+            document.getElementById('score-text').innerText = "Score: " + score + " (Distance: " + dist +"km)";
+            // TODO: show line between guess and result
+            
         }
         window.submit_guess = submit_guess; 
-
-        function next_round(){
-
-            // load new location
-            active_location = load_round();
-            active_round += 1;
-
-            // close results panel
-            document.getElementById('score-div').style.display = 'none';
-        }
-        window.next_round = next_round;
-
 
         // selecting a point on the guess map
         function on_map_click(e) {
