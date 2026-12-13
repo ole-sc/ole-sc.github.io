@@ -54,9 +54,9 @@
         // main map
         const view_map = new LeafletMap('view-map').setView([51.505, -0.09], 13);
 
-        new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        new TileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
                 minZoom: 7,
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+                attribution: 'Tiles &copy; Esri',
             }).addTo(view_map);
 
         // guess map
