@@ -49,7 +49,7 @@
     </div>
 
 	<script type="module">
-		import {LeafletMap, TileLayer} from 'leaflet';
+		import {LeafletMap, TileLayer, Marker} from 'leaflet';
 
         const locations = [
             { name: "Eiffel Tower", lat: 48.8584, lng: 2.2945 },
@@ -59,7 +59,7 @@
         ];
 
         // main map
-        const view_map = new LeafletMap('view-map',{zoomSnap: 0.1, zoomDelta: 0.1}).setView([51.505, -0.09], 13);
+        const view_map = new LeafletMap('view-map',{zoomSnap: 0.1, zoomDelta: 0.1, wheelDebounceTime: 60}).setView([51.505, -0.09], 13);
 
         new TileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
                 minZoom: 7,
@@ -88,6 +88,7 @@
 
         }
 
+        // selecting a point on the 
         let selected_location = new LatLng(0.0, 0.0);
         function onMapClick(e) {
             selected_location = e.latlon
