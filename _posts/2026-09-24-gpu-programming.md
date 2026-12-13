@@ -45,7 +45,7 @@ In my implementation, it is possible to change the parameters interactively with
 This kind of problem lends itself very well to GPU computing, because the computation of each pixel is independent of the other pixels and not computationally expensive. Again, the program is based on a fragment shader, which are easy to use in godot.
 
 One thing to note is that fractal boundaries between staying bounded and blowing up are quite common for a large range of parameters. 
-Below, you can find some picture for different parameters.
+Below, you can find some pictures of these basins for different parameters.
 
 <!-- Obsidian Henon Map note: image1 -> params 5, image2 -> params 6, image 3 -> params 7, image 4 -> params 3 (slightly different) -->
 <img src='/images/shader_experiments/iterated1.png'>
