@@ -49,7 +49,7 @@
     </div>
 
 	<script type="module">
-		import {LeafletMap, TileLayer, Marker} from 'leaflet';
+		import {LeafletMap, TileLayer, Marker, LatLng} from 'leaflet';
 
         const locations = [
             { name: "Eiffel Tower", lat: 48.8584, lng: 2.2945 },
@@ -93,7 +93,7 @@
         function onMapClick(e) {
             alert("You clicked the map at " + e.latlng);
             selected_location = e.latlon
-            let marker= new Marker(selected_location).addTo(guess_map);
+            const marker= new Marker(selected_location).addTo(guess_map);
         }
 
         guess_map.on('click', onMapClick);
