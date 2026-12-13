@@ -27,10 +27,10 @@
             box-shadow: 0 2px 10px rgba(0,0,0,0.3); text-align: center;
         }
 
-        #guess-button-div {
+        /* #guess-button-div {
             width: 80%; height: 50px; bottom: 10px; left: 50%; z-index: 20;
             padding: 10px 20px; cursor: pointer;
-        }
+        } */
 
         #score-board { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); 
                       background: white; padding: 30px; z-index: 2000; border-radius: 15px; text-align: center; 
@@ -45,9 +45,9 @@
     <div id="game-container">
         <div id="view-map" class="game_map"></div>
         <div id="guess-map" class="guess_map">
-            <div id="ui-panel">
+            <!-- <div id="ui-panel">
             <button onclick="submit_guess()" id="guess_button">Submit Guess</button>
-            </div>
+            </div> -->
         </div>
     </div>
 
@@ -58,6 +58,7 @@
 	<script type="module">
 		import {LeafletMap, TileLayer, Marker, LatLng} from 'leaflet';
 
+        // list of locations TODO: load from CSV file
         const locations = [
             { name: "Eiffel Tower", lat: 48.8584, lng: 2.2945 },
             { name: "Statue of Liberty", lat: 40.6892, lng: -74.0445 },
@@ -65,10 +66,16 @@
             { name: "Your Childhood Home", lat: 0.0000, lng: 0.0000 }, // Replace with real coords!
         ];
         let active_round = 0;
+        let active_loc = null;
 
         // Keep track of the played rounds
-        let round_scores = [{round: 1, score: 1000, loc_id: 2, guess: new LatLng(50.0, 10.0)}]
+        let round_scores = [{round: 1, score: 1000, location: locations[1], guess: new LatLng(50.0, 10.0)}]
 
+        // selection 
+        let selected_location = new LatLng(0.0, 0.0);
+        let selection_marker = null;
+
+        const initial_zoom = 19
 
         // main map
         const view_map = new LeafletMap('view-map',{zoomSnap: 0.1, zoomDelta: 0.1, wheelDebounceTime: 60}).setView([51.505, -0.09], 13);
@@ -86,27 +93,47 @@
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
             }).addTo(guess_map);
 
+        
+        function get_random_int(max) {
+            return Math.floor(Math.random() * max);
+        }
+
+        // load a round by choosing a location from the list 
         function load_round(){
+            new_loc = locations[get_random_int(locations.length)];
+            view_map.setView([new_loc.lat, new_loc.lng], initial_zoom);
 
+            selection_marker.remove(guess_map);
 
+            min_zoom_reached = initial_zoom;
+            return new_loc
+        }
+
+        function init_game(){
+            active_loc = load_round();
+
+            // Track zoom levels on the view map
+            viewMap.on('zoomend', () => {
+                const current_zoom = viewMap.getZoom();
+                if (current_zoom < min_zoom_reached) min_zoom_reached = current_zoom;
+            });
         }
 
         function submit_guess(){
             alert("submitted guess at " + selected_location.latlng)
+            // compute distance between selection and correct location 
+            
         }
 
         function calculate_points() {
 
         }
 
-        // selecting a point on the 
-        let selected_location = new LatLng(0.0, 0.0);
-        let selection_marker = new Marker(selected_location)
+        // selecting a point on the guess map
         function onMapClick(e) {
-            selected_location = e.latlng
-            selection_marker.setLatLng(e.latlng).addTo(guess_map)
+            selected_location = e.latlng;
+            selection_marker.setLatLng(e.latlng).addTo(guess_map);
         }
-
         guess_map.on('click', onMapClick);
 
 	</script>
