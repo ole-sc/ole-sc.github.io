@@ -114,8 +114,8 @@
             active_location = load_round();
 
             // Track zoom levels on the view map
-            viewMap.on('zoomend', () => {
-                const current_zoom = viewMap.getZoom();
+            view_map.on('zoomend', () => {
+                const current_zoom = view_map.getZoom();
                 if (current_zoom < min_zoom_reached) min_zoom_reached = current_zoom;
             });
         }
