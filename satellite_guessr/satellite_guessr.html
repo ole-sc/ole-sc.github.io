@@ -32,7 +32,7 @@
             padding: 10px 20px; cursor: pointer;
         } */
 
-        #score-board { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+        #score-div { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); 
                       background: white; padding: 30px; z-index: 2000; border-radius: 15px; text-align: center; 
                       box-shadow: 0 0 20px rgba(0,0,0,0.5); }
     </style>
@@ -48,6 +48,13 @@
             <!-- <div id="ui-panel">
             <button onclick="submit_guess()" id="guess_button">Submit Guess</button>
             </div> -->
+        </div>
+
+        <div id="score-div" class="game_map">
+            <h1 id="result-text">  Round 1 </h1>
+            <p id="score-text"> Score: 50000 (Distance: 0m)</p>
+            <div id="result-map" class="result_map">
+            <button onclick="next_round()" style="padding: 10px 20px; cursor: pointer;">Next Round</button>
         </div>
     </div>
 
@@ -68,7 +75,7 @@
         let active_location = null;
 
         // Keep track of the played rounds
-        let round_scores = [{round: 1, score: 1000, location: locations[1], guess: new LatLng(50.0, 10.0)}]
+        let round_results = [{round: 1, score: 1000, location: locations[1], guess: new LatLng(50.0, 10.0)}]
 
         // selection 
         let selected_location = new LatLng(0.0, 0.0);
@@ -81,7 +88,8 @@
         const view_map = new LeafletMap('view-map',{zoomSnap: 0.1, zoomDelta: 0.1, wheelDebounceTime: 60}).setView([51.505, -0.09], 13);
 
         new TileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-                minZoom: 8,
+                // minZoom: 10, // for the real game, I think 10 is good
+                minZoom: 8, // for testing, 8 is more flexible
                 attribution: 'Tiles &copy; Esri',
             }).addTo(view_map);
 
@@ -117,6 +125,8 @@
                 const current_zoom = view_map.getZoom();
                 if (current_zoom < min_zoom_reached) min_zoom_reached = current_zoom;
             });
+
+            active_round = 1;
         }
         init_game();
 
@@ -136,16 +146,40 @@
             return R * c;
         }
 
+        function calculate_points(dist, min_zoom_reached){
+            const k = 7;
+            const a = 10*(min_zoom_reached - k);
+            const c_dist = a*Math.sqrt(dist) + Math.log(dist*dist + 1);
+            const score = 5000*Math.exp(-dist/c_dist);
+            return score
+        }
+
         function submit_guess(){
             alert("submitted guess at " + selected_location.latlng + "\n distance: " + calculate_distance(selected_location, active_location))
             // compute distance between selection and correct location 
+            let dist = calculate_distance(selected_location, active_location);
+            let score = calculate_points(dist, min_zoom_reached);
             
+            round_results.push({round: active_round, score: score, location: active_location, guess: selected_location.latlng});
+
+            // show results panel
+            document.getElementById('score-board').style.display = 'block';
         }
         window.submit_guess = submit_guess; 
 
-        function calculate_points() {
+        function next_round(){
+
+            // load new location
+            active_location = load_round();
+            active_round += 1;
+
+            // close results panel
+            document.getElementById('score-board').style.display = 'none';
+
 
         }
+        window.next_round = next_round;
+
 
         // selecting a point on the guess map
         function on_map_click(e) {
