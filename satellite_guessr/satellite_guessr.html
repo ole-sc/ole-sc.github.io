@@ -100,7 +100,7 @@
 
         // load a round by choosing a location from the list 
         function load_round(){
-            new_loc = locations[get_random_int(locations.length)];
+            const new_loc = locations[get_random_int(locations.length)];
             view_map.setView([new_loc.lat, new_loc.lng], initial_zoom);
 
             selection_marker.remove(guess_map);
