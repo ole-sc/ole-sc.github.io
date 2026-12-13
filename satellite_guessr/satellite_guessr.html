@@ -199,7 +199,7 @@
             // show results panel
             document.getElementById('score-div').style.display = 'block';
             document.getElementById('result-text').innerText =  "Round " +active_round;
-            document.getElementById('score-text').innerText = "Score: " + score.toFixed(2) + " (Distance: " + dist.toFixed(2) +"km)";
+            document.getElementById('score-text').innerText = "Score: " + score.toFixed(0) + " (Distance: " + dist.toFixed(3) +"km)";
             // TODO: show line between guess and result
             const guess_marker = new Marker(selected_location);
             const correct_marker = new Marker([active_location.lat, active_location.lng]);
