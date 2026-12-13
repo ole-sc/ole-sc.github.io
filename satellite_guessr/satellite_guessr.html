@@ -63,7 +63,6 @@
             { name: "Eiffel Tower", lat: 48.8584, lng: 2.2945 },
             { name: "Statue of Liberty", lat: 40.6892, lng: -74.0445 },
             { name: "Great Pyramid of Giza", lat: 29.9792, lng: 31.1342 },
-            { name: "Your Childhood Home", lat: 0.0000, lng: 0.0000 }, // Replace with real coords!
         ];
         let active_round = 0;
         let active_location = null;
@@ -148,12 +147,12 @@
         }
 
         // selecting a point on the guess map
-        function onMapClick(e) {
+        function on_map_click(e) {
             selected_location = e.latlng;
-            if (!selection_marker) selection_marker = new LatLng(0.0, 0.0);
+            if (!selection_marker) selection_marker = new Marker(new LatLng(0.0, 0.0));
             selection_marker.setLatLng(e.latlng).addTo(guess_map);
         }
-        guess_map.on('click', onMapClick);
+        guess_map.on('click', on_map_click);
 
 	</script>
 </body>
