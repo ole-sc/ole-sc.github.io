@@ -163,7 +163,7 @@
             round_results.push({round: active_round, score: score, location: active_location, guess: selected_location.latlng});
 
             // show results panel
-            document.getElementById('score-board').style.display = 'block';
+            document.getElementById('score-div').style.display = 'block';
         }
         window.submit_guess = submit_guess; 
 
@@ -174,7 +174,7 @@
             active_round += 1;
 
             // close results panel
-            document.getElementById('score-board').style.display = 'none';
+            document.getElementById('score-div').style.display = 'none';
         }
         window.next_round = next_round;
 
