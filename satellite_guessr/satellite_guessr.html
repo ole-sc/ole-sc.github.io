@@ -66,7 +66,7 @@
             { name: "Your Childhood Home", lat: 0.0000, lng: 0.0000 }, // Replace with real coords!
         ];
         let active_round = 0;
-        let active_loc = null;
+        let active_location = null;
 
         // Keep track of the played rounds
         let round_scores = [{round: 1, score: 1000, location: locations[1], guess: new LatLng(50.0, 10.0)}]
@@ -110,7 +110,7 @@
         }
 
         function init_game(){
-            active_loc = load_round();
+            active_location = load_round();
 
             // Track zoom levels on the view map
             viewMap.on('zoomend', () => {
@@ -120,10 +120,26 @@
         }
         init_game()
 
-        function submit_guess(){
-            alert("submitted guess at " + selected_location.latlng)
-            // compute distance between selection and correct location 
+        function calculate_distance(guess_loc, correct_loc) {
+            // TODO: check correctness
+            lat1 = guess_loc.lat
+            lat2 = correct_loc.lat
+            lng1 = guess_loc.lng
+            lng2 = correct_loc.lng
+            const R = 6371; // Radius of earth in km
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lng2 - lng1) * Math.PI / 180;
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
+                      Math.sin(dLon/2) * Math.sin(dLon/2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            return R * c;
+        }
 
+        function submit_guess(){
+            alert("submitted guess at " + selected_location.latlng + "\n distance: " + calculate_distance(selected_location, active_location))
+            // compute distance between selection and correct location 
+            
         }
 
         function calculate_points() {
