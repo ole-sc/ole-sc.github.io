@@ -103,7 +103,7 @@
             const new_loc = locations[get_random_int(locations.length)];
             view_map.setView([new_loc.lat, new_loc.lng], initial_zoom);
 
-            if (!selection_marker) selection_marker.remove(guess_map);
+            if (selection_marker) selection_marker.remove(guess_map);
 
             min_zoom_reached = initial_zoom;
             return new_loc
@@ -149,6 +149,7 @@
         // selecting a point on the guess map
         function onMapClick(e) {
             selected_location = e.latlng;
+            if (!selection_marker) selection_marker = new LatLng(0.0, 0.0)
             selection_marker.setLatLng(e.latlng).addTo(guess_map);
         }
         guess_map.on('click', onMapClick);
