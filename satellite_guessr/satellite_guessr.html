@@ -17,7 +17,7 @@
         #game-container { display: flex; flex: 1; }
 
         .game_map { height: 100%; width: 100%; border: 2px solid #ccc; z-index: 1;}
-        .guess_map { height: 20%; width: 20%; position: absolute; bottom: 0; right: 0;  z-index: 10; 
+        .guess_map { height: 20%; width: 20%; position: absolute; bottom: 50; right: 50;  z-index: 10; 
             border: 5px solid #ccc; background: white; padding: 15px; border-radius: 8px;
         }
 
@@ -44,14 +44,20 @@
 
 	<script type="module">
 		import {LeafletMap, TileLayer} from 'leaflet';
-        const view_map = new LeafletMap('view-map').setView([51.505, -0.09], 13);
-        const guess_map = new LeafletMap('guess-map').setView([51.505, -0.09], 13);
 
+        // main map
+        const view_map = new LeafletMap('view-map').setView([51.505, -0.09], 13);
 
         new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 19,
+                minZoom: 5,
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-            }).addTo(map);
+            }).addTo(view_map);
+
+        // guess map
+        const guess_map = new LeafletMap('guess-map').setView([0, 0], 2);
+
+
+
 	</script>
 </body>
 
