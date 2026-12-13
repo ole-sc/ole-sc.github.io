@@ -122,10 +122,10 @@
 
         function calculate_distance(guess_loc, correct_loc) {
             // TODO: check correctness
-            lat1 = guess_loc.lat
-            lat2 = correct_loc.lat
-            lng1 = guess_loc.lng
-            lng2 = correct_loc.lng
+            let lat1 = guess_loc.lat;
+            let lat2 = correct_loc.lat;
+            let lng1 = guess_loc.lng;
+            let lng2 = correct_loc.lng;
             const R = 6371; // Radius of earth in km
             const dLat = (lat2 - lat1) * Math.PI / 180;
             const dLon = (lng2 - lng1) * Math.PI / 180;
