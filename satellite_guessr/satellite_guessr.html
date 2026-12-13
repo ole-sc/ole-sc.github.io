@@ -88,6 +88,14 @@
 
         }
 
+        let selected_location = new LatLng(0.0, 0.0);
+        function onMapClick(e) {
+            selected_location = e.latlon
+            let marker= new Marker(selected_location).addTo(guess_map);
+        }
+
+        guess_map.on('click', onMapClick);
+
 	</script>
 </body>
 
