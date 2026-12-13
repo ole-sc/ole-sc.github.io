@@ -202,7 +202,7 @@
             document.getElementById('score-text').innerText = "Score: " + score + " (Distance: " + dist +"km)";
             // TODO: show line between guess and result
             const guess_marker = new Marker(selected_location);
-            const correct_marker = new Marker(active_location);
+            const correct_marker = new Marker([active_location.lat, active_location.lng]);
         }
         window.submit_guess = submit_guess; 
 
