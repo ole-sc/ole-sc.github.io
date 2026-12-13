@@ -17,7 +17,7 @@
         #game-container { display: flex; flex: 1; }
 
         .game_map { height: 100%; width: 100%; border: 2px solid #ccc; z-index: 1;}
-        .guess_map { height: 20%; width: 20%; position: absolute; bottom: 50; right: 50;  z-index: 10; 
+        .guess_map { height: 20%; width: 20%; position: absolute; bottom: 5%; right: 5%;  z-index: 10; 
             border: 5px solid #ccc; background: white; padding: 15px; border-radius: 8px;
         }
 
@@ -42,6 +42,12 @@
         <div id="guess-map" class="guess_map"></div>
     </div>
 
+    <div id="ui-panel">
+        <h2 id="round-text">Round 1</h2>
+        <p>Zoom out to find the location. Get points based on the distance to the real location and how far you zoomed out. </p>
+        <button onclick="submitGuess()" style="padding: 10px 20px; cursor: pointer;">Submit Guess</button>
+    </div>
+
 	<script type="module">
 		import {LeafletMap, TileLayer} from 'leaflet';
 
@@ -49,14 +55,17 @@
         const view_map = new LeafletMap('view-map').setView([51.505, -0.09], 13);
 
         new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                minZoom: 5,
+                minZoom: 7,
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
             }).addTo(view_map);
 
         // guess map
         const guess_map = new LeafletMap('guess-map').setView([0, 0], 2);
 
-
+        new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                minZoom: 1,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+            }).addTo(guess_map);
 
 	</script>
 </body>
