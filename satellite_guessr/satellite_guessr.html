@@ -22,7 +22,7 @@
         }
 
         #ui-panel { 
-            width: 25%; position: absolute; top: 20px; left: 50%; transform: translateX(-50%); 
+            width: 25%; height: 50px; position: absolute; bottom: 20px; left: 50%; 
             z-index: 20; background: white; padding: 15px; border-radius: 8px; 
             box-shadow: 0 2px 10px rgba(0,0,0,0.3); text-align: center;
         }
@@ -45,17 +45,15 @@
     <div id="game-container">
         <div id="view-map" class="game_map"></div>
         <div id="guess-map" class="guess_map">
-            <div id="guess-button-div">
+            <div id="ui-panel">
             <button onclick="submitGuess()" id="guess_button">Submit Guess</button>
             </div>
         </div>
     </div>
 
-    <!-- <div id="ui-panel">
-        <h2 id="round-text">Round 1</h2>
-        <p>Zoom out to find the location. Get points based on the distance to the real location and how far you zoomed out. </p>
+    <div id="ui-panel">
         <button onclick="submitGuess()" style="padding: 10px 20px; cursor: pointer;">Submit Guess</button>
-    </div> -->
+    </div>
 
 	<script type="module">
 		import {LeafletMap, TileLayer, Marker, LatLng} from 'leaflet';
