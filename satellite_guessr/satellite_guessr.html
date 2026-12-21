@@ -88,13 +88,19 @@
         let selected_location = new LatLng(0.0, 0.0);
         let selection_marker = null;
 
-        const initial_zoom = 18;
+        const initial_zoom = 17;
         let min_zoom_reached = initial_zoom;
 
         // -------------------------- MAPS --------------------------------
 
         // main map
-        const view_map = new LeafletMap('view-map',{zoomSnap: 0.1, zoomDelta: 0.1, wheelDebounceTime: 60}).setView([51.505, -0.09], 13);
+        const view_map = new LeafletMap('view-map',{zoomSnap: 0.1, zoomDelta: 0.1, wheelDebounceTime: 60,
+            dragging: false,           // Disables mouse dragging
+            touchZoom: true,           // Keeps pinch-to-zoom working on mobile
+            doubleClickZoom: false,    // Prevents jumping when double-clicking
+            scrollWheelZoom: true,     // Keeps the smooth zoom you wanted
+            keyboard: false            // Disables arrow keys for panning
+        }).setView([51.505, -0.09], 13);
 
         new TileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
                 // minZoom: 10, // for the real game, I think 10 is good
