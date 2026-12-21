@@ -69,13 +69,13 @@
         // TODO: put everything in a function so no global variables (is this a problem in js?)
 
         // list of locations TODO: load from CSV file
-        const locations = [
-            { lat: 48.8584, lng: 2.2945 },
-            { lat: 40.6892, lng: -74.0445 },
-            { lat: 29.9792, lng: 31.1342 },
-            { lat: 35.184538, lng: 36.203182},
-            { lat: 36.829858, lng:38.017079}
-        ];
+        // const locations = [
+        //     { lat: 48.8584, lng: 2.2945 },
+        //     { lat: 40.6892, lng: -74.0445 },
+        //     { lat: 29.9792, lng: 31.1342 },
+        //     { lat: 35.184538, lng: 36.203182},
+        //     { lat: 36.829858, lng:38.017079}
+        // ];
 
         let active_round = 0;
         let active_location = null;
@@ -87,7 +87,7 @@
         let selected_location = new LatLng(0.0, 0.0);
         let selection_marker = null;
 
-        const initial_zoom = 19;
+        const initial_zoom = 18;
         let min_zoom_reached = initial_zoom;
 
         // -------------------------- MAPS --------------------------------
@@ -98,7 +98,7 @@
         new TileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
                 // minZoom: 10, // for the real game, I think 10 is good
                 minZoom: 8, // for testing, 8 is more flexible
-                maxZoom: 22,
+                maxZoom: 18,
                 attribution: 'Tiles &copy; Esri',
             }).addTo(view_map);
 
@@ -122,6 +122,39 @@
 
         // -------------------------- ROUNDS --------------------------------
         
+        let locations = []; // Start with an empty array
+
+        async function loadLocations() {
+            try {
+                // 1. Fetch the CSV file from your GitHub Pages URL
+                const response = await fetch('geoguessr_locations.csv'); 
+                const data = await response.text();
+
+                // 2. Parse the CSV text
+                // Split by newline, then split each line by comma
+                const lines = data.trim().split('\n');
+                
+                // We skip the first line (the header: lat, lng)
+                for (let i = 1; i < lines.length; i++) {
+                    const cols = lines[i].split(',');
+                    if (cols.length === 2) {
+                        locations.push({
+                            lat: parseFloat(cols[0]),
+                            lng: parseFloat(cols[1])
+                        });
+                    }
+                }
+
+                console.log("Loaded locations:", locations);
+                
+                // 3. NOW start the game after the data is loaded
+                init_game(); 
+
+            } catch (error) {
+                console.error("Error loading CSV:", error);
+                alert("Could not load locations. Please check if locations.csv exists.");
+            }
+        }
         
         function init_game(){
             active_location = load_location();
@@ -218,7 +251,9 @@
         guess_map.on('click', on_map_click);
 
 
-        init_game();
+        // Call the loader instead of calling init_game() directly
+        loadLocations();
+        
 
 	</script>
 </body>
