@@ -291,12 +291,17 @@
             let dist = calculate_distance(selected_location, active_location);
             let score = calculate_points(dist, min_zoom_reached);
             
-            round_results.push({round: active_round, score: score, location: active_location, guess: selected_location.latlng});
+            round_results.push({round: active_round, score: score, dist: dist, location: active_location, guess: selected_location.latlng});
 
             // show results panel
             document.getElementById('score-div').style.display = 'block';
             document.getElementById('result-text').innerText =  "Round " +active_round;
-            document.getElementById('score-text').innerText = "Score: " + score.toFixed(0) + " (Distance: " + dist.toFixed(3) +"km)";
+            // show round results
+            let score_string  = "Scores: \n"
+            for (let i = 0; i < round_results.length; i++) {
+                score_string += "Round " + round_results[i].round + " - Score: " + round_results[i].score + "(Distance: " + round_results[i].dist.toFixed(3) +"km) \n";
+            }
+            document.getElementById('score-text').innerText = score_string;
             // TODO: show line between guess and result
             const guess_marker = new Marker(selected_location);
             const correct_marker = new Marker([active_location.lat, active_location.lng]);
@@ -348,6 +353,9 @@
 
             // draw a line between the correct location and guess
             guess_line = new Polyline([[active_location.lat, active_location.lng], [selected_location.lat, selected_location.lng]]).addTo(guess_map)
+
+            // disable retries after showing the correct location
+            document.getElementById('retry-round-button').style.display = 'none';
         }
         window.show_results = show_results;
 
