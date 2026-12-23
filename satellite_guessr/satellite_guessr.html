@@ -347,7 +347,7 @@
             correct_marker.setLatLng(active_location).addTo(guess_map);
 
             // draw a line between the correct location and guess
-            var pathLine = new Polyline([[active_location.lat, active_location.lng], [selected_location.lat, selected_location.lng]]).addTo(guess_map)
+            guess_line = new Polyline([[active_location.lat, active_location.lng], [selected_location.lat, selected_location.lng]]).addTo(guess_map)
         }
         window.show_results = show_results;
 
