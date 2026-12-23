@@ -265,7 +265,27 @@
 
         function toggle_map_size(){
             // increase/decrease selection map size
+            // AI generated function
 
+            // 1. Get the HTML element for the guess map
+            const mapDiv = document.getElementById('guess-map');
+
+            // 2. Check the current width to decide whether to expand or shrink
+            // We check for '25%' because that is your starting width in CSS
+            if (mapDiv.style.width === '25%') {
+                // Expand the map
+                mapDiv.style.width = '50%';
+                mapDiv.style.height = '50%';
+            } else {
+                // Shrink back to original size
+                mapDiv.style.width = '25%';
+                mapDiv.style.height = '30%';
+            }
+
+            // 3. CRITICAL: Tell Leaflet the size has changed
+            setTimeout(() => {
+                guess_map.invalidateSize();
+            }, 100); // Small delay to ensure the CSS transition/change has applied
         }
         window.toggle_map_size = toggle_map_size;
 
