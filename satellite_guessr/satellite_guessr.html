@@ -207,7 +207,6 @@
             const new_loc = locations[get_random_int(locations.length)];
             view_map.setView([new_loc.lat, new_loc.lng], initial_zoom);
 
-            if (selection_marker) selection_marker.remove(guess_map);
 
             min_zoom_reached = initial_zoom;
             return new_loc
@@ -227,6 +226,13 @@
 
             document.getElementById('submit-button').style.display = 'block';
             document.getElementById('retry-round-button').style.display = 'none';
+
+            // hide markers from guess map
+            if (selection_marker) selection_marker.remove(guess_map);
+            if (correct_marker) correct_marker.remove(guess_map);
+            if (guess_line) guess_line.remove(guess_map);
+
+
         }
         window.next_round = next_round;
     
@@ -341,7 +347,7 @@
             correct_marker.setLatLng(active_location).addTo(guess_map);
 
             // draw a line between the correct location and guess
-            var pathLine = L.polyline([active_location, selected_location]).addTo(guess_map)
+            var pathLine = polyline([active_location, selected_location]).addTo(guess_map)
         }
         window.show_results = show_results;
 
