@@ -103,7 +103,7 @@
         let selected_location = new LatLng(0.0, 0.0);
         let selection_marker = null;
 
-        const initial_zoom = 17;
+        const initial_zoom = 17.0;
         let min_zoom_reached = initial_zoom;
 
         // -------------------------- MAPS --------------------------------
@@ -209,6 +209,8 @@
 
             // close results panel
             document.getElementById('score-div').style.display = 'none';
+
+            guess_map.setView([0, 0], 2)
         }
         window.next_round = next_round;
 
