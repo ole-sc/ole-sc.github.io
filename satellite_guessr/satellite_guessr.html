@@ -66,6 +66,7 @@
             <h1 id="result-text">  Round 1 </h1>
             <p id="score-text"> Score: 50000 (Distance: 0m)</p>
             <div id="result-map" class="result_map"></div>
+            <button onclick="show_results()" style="padding: 10px 20px; cursor: pointer;">Show Result</button>
             <button onclick="next_round()" style="padding: 10px 20px; cursor: pointer;">Next Round</button>
         </div>
     </div>
@@ -112,6 +113,8 @@
         // selection 
         let selected_location = new LatLng(0.0, 0.0);
         let selection_marker = null;
+        let correct_marker = null;
+        let guess_line = null;
 
         const initial_zoom = 17.0;
         let min_zoom_reached = initial_zoom;
@@ -143,13 +146,13 @@
             }).addTo(guess_map);
 
 
-        // results map
-        const result_map = new LeafletMap('result-map').setView([0, 0], 2);
+        // // results map
+        // const result_map = new LeafletMap('result-map').setView([0, 0], 2);
 
-        new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                minZoom: 1,
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-            }).addTo(result_map);
+        // new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        //         minZoom: 1,
+        //         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        //     }).addTo(result_map);
 
         // -------------------------- ROUNDS --------------------------------
         
@@ -292,6 +295,7 @@
             const guess_marker = new Marker(selected_location);
             const correct_marker = new Marker([active_location.lat, active_location.lng]);
 
+            // show retry button
             document.getElementById('submit-button').style.display = 'none';
             document.getElementById('retry-round-button').style.display = 'block';
 
@@ -331,6 +335,15 @@
         }
         window.return_to_start = return_to_start;
 
+        function show_results(){
+            // add correct marker to guess map
+            if (!correct_marker) correct_marker = new Marker(active_location);
+            correct_marker.setLatLng(active_location).addTo(guess_map);
+
+            // draw a line between the correct location and guess
+            var pathLine = L.polyline([active_location, selected_location]).addTo(guess_map)
+        }
+        window.show_results = show_results;
 
         // selecting a point on the guess map
         function on_map_click(e) {
