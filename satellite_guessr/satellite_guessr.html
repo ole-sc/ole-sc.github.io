@@ -231,15 +231,15 @@
             if (selection_marker) selection_marker.remove(guess_map);
             if (correct_marker) correct_marker.remove(guess_map);
             if (guess_line) guess_line.remove(guess_map);
-
-
         }
         window.next_round = next_round;
     
         function retry_round(){
             view_map.setView([active_location.lat, active_location.lng], initial_zoom);
             if (selection_marker) selection_marker.remove(guess_map);
-
+            if (correct_marker) correct_marker.remove(guess_map);
+            if (guess_line) guess_line.remove(guess_map);
+            
             min_zoom_reached = initial_zoom;
 
             // close results panel
