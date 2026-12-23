@@ -89,7 +89,7 @@
     </div>
 
 	<script type="module">
-		import {LeafletMap, TileLayer, Marker, LatLng} from 'leaflet';
+		import {LeafletMap, TileLayer, Marker, LatLng, Polyline} from 'leaflet';
 
         // -------------------------- VARIABLES --------------------------------
         // TODO: put everything in a function so no global variables (is this a problem in js?)
@@ -239,7 +239,7 @@
             if (selection_marker) selection_marker.remove(guess_map);
             if (correct_marker) correct_marker.remove(guess_map);
             if (guess_line) guess_line.remove(guess_map);
-            
+
             min_zoom_reached = initial_zoom;
 
             // close results panel
@@ -343,11 +343,11 @@
 
         function show_results(){
             // add correct marker to guess map
-            if (!correct_marker) correct_marker = new Marker(active_location);
+            if (!correct_marker) correct_marker = new Marker([active_location.lat, active_location.lng]);
             correct_marker.setLatLng(active_location).addTo(guess_map);
 
             // draw a line between the correct location and guess
-            var pathLine = polyline([active_location, selected_location]).addTo(guess_map)
+            var pathLine = Polyline([[active_location.lat, active_location.lng], [selected_location.lat, selected_location.lng]]).addTo(guess_map)
         }
         window.show_results = show_results;
 
