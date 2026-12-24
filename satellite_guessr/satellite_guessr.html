@@ -194,7 +194,7 @@
         
         function init_game(){
             // create a permutation of indices for the locations array
-            location_permutation = permute([...Array(n).keys()].map(i => i + 1));
+            location_permutation = permute_array([...Array(n).keys()].map(i => i + 1));
             active_location = load_location();
 
             // Track zoom levels on the view map
