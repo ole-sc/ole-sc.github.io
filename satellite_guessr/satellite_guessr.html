@@ -184,7 +184,7 @@
 
                 console.log("Loaded locations:", locations);
                 
-                // 3. NOW start the game after the data is loaded
+                // 3. now start the game after the data is loaded
                 init_game(); 
 
             } catch (error) {
@@ -283,7 +283,7 @@
         function permute_array(array) {
             // partially AI generated function
             const seed = getTenMinuteSeed();
-            rng = createSeededRandom(seed);
+            let rng = createSeededRandom(seed);
 
 
             // Create a copy of the array to avoid mutating the original
@@ -305,7 +305,7 @@
         }
 
         function calculate_distance(guess_loc, correct_loc) {
-            // TODO: check correctness
+            // AI generated function
             let lat1 = guess_loc.lat;
             let lat2 = correct_loc.lat;
             let lng1 = guess_loc.lng;
@@ -359,8 +359,8 @@
         window.submit_guess = submit_guess; 
 
         function toggle_map_size(){
-            // increase/decrease selection map size
             // AI generated function
+            // increase/decrease selection map size
 
             // 1. Get the HTML element for the guess map
             const mapDiv = document.getElementById('guess-map');
