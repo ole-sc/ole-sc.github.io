@@ -299,7 +299,7 @@
             // show round results
             let score_string  = "Scores: \n"
             for (let i = 0; i < round_results.length; i++) {
-                score_string += "Round " + round_results[i].round + " - Score: " + round_results[i].score + "(Distance: " + round_results[i].dist.toFixed(3) +"km) \n";
+                score_string += "Round " + round_results[i].round + " - Score: " + round_results[i].score.toFixed(0) + "(" + round_results[i].dist.toFixed(3) +"km) \n";
             }
             document.getElementById('score-text').innerText = score_string;
             // TODO: show line between guess and result
