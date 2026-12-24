@@ -161,6 +161,7 @@
         let locations = []; // Start with an empty array
 
         async function loadLocations() {
+            // AI generated function
             try {
                 // 1. Fetch the CSV file from your GitHub Pages URL
                 const response = await fetch('geoguessr_locations.csv'); 
@@ -194,7 +195,7 @@
         
         function init_game(){
             // create a permutation of indices for the locations array
-            location_permutation = permute_array([...Array(n).keys()].map(i => i + 1));
+            location_permutation = permute_array([...Array(locations.length).keys()].map(i => i + 1));
             active_location = load_location();
 
             // Track zoom levels on the view map
@@ -259,6 +260,7 @@
         // -------------------------- SCORING AND OTHER FUNCTIONS --------------------------------
 
         function createSeededRandom(seed) {
+            // AI generated function
             return function() {
                 let t = seed += 0x6D2B79F5;
                 t = Math.imul(t ^ t >>> 15, t | 1);
@@ -268,6 +270,7 @@
         }
 
         function getTenMinuteSeed() {
+            // AI generated function
             const now = Date.now(); // Current time in milliseconds
             const tenMinutesInMs = 10 * 60 * 1000;
             
@@ -278,6 +281,7 @@
         }
 
         function permute_array(array) {
+            // partially AI generated function
             const seed = getTenMinuteSeed();
             rng = createSeededRandom(seed);
 
